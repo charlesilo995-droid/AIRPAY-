@@ -1,15 +1,19 @@
-# AIRPAY
+# AIRPAY — Clean Rebuild
 
-AIRPAY is an early-stage mobile-first wallet and telecom-services interface.
+This branch is the clean starting point for the AIRPAY rebuild.
 
-## Current status
-- Responsive dashboard and navigation
-- Demo wallet balance and simulated top-up / transfer flows
-- Sample airtime, data and bill-payment screens
-- No real payments, bank connections, airtime purchases or stored customer funds
+## Rebuild principles
+- Build and test authentication before wallet features.
+- Keep API credentials in Cloudflare Worker secrets; never commit secrets.
+- Use a dedicated database binding and migrations before storing user or transaction data.
+- Integrate payment, airtime and bill providers only after sandbox testing and documented verification.
+- Do not represent demo balances as real money.
+- No live transfers, deposits, card processing or bill payments are enabled in this foundation.
 
-## Deploy
-The Cloudflare Worker entry point is `src/worker.js`. The current preview intentionally runs in demo mode.
+## Current stage
+The Worker serves a minimal AIRPAY welcome page and a `GET /health` endpoint. Authentication and all financial routes are intentionally not implemented yet.
 
-## Before real launch
-Integrate licensed payment and mobile-money partners, telecom/VTU aggregators, identity verification, fraud controls, transaction reconciliation, support and country-specific legal/compliance reviews. Never collect or hold customer funds through this demo.
+## Local checks
+Run the Cloudflare Worker locally with Wrangler, then check:
+- `GET /` — welcome page
+- `GET /health` — JSON health response

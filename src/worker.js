@@ -94,6 +94,7 @@ async function handleAuth(request, env, url) {
       await env.DB.batch([
         env.DB.prepare("INSERT INTO users(id,email,full_name,password_hash,password_salt,email_verified,status) VALUES(?,?,?,?,?,0,'pending_verification')").bind(userId,email,body.fullName.trim(),passwordHash,salt),
         env.DB.prepare("INSERT INTO profiles(user_id) VALUES(?)").bind(userId),
+        env.DB.prepare("INSERT INTO wallets(id,user_id,currency,available_balance_minor,ledger_balance_minor) VALUES(?,?,?,0,0)").bind(id(),userId,"NGN"),
         env.DB.prepare("INSERT INTO email_verification_tokens(id,user_id,token_hash,expires_at) VALUES(?,?,?,?)").bind(id(),userId,tokenHash,expires)
       ]);
       const link=`${url.origin}/api/auth/verify?token=${encodeURIComponent(token)}`;

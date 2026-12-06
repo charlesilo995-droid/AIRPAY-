@@ -159,6 +159,10 @@ async function handleAuth(request, env, url) {
     }
     return json({message:"If an account exists, password reset instructions will be sent."},202);
   }
+  if (request.method==="GET" && path==="/reset-password") {
+    const page = "<!doctype html><html lang='en'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Reset AIRPAY password</title><body style='font-family:system-ui;background:#f4f7fb;padding:24px'><main style='max-width:420px;margin:8vh auto;background:white;padding:28px;border-radius:20px'><h1>Reset your password</h1><p>Choose a new password with at least 10 characters.</p><form id='f'><input id='p' type='password' minlength='10' maxlength='128' required placeholder='New password' style='display:block;width:100%;padding:14px;box-sizing:border-box;margin:16px 0'><button style='padding:14px;width:100%;background:#16c79a;border:0;border-radius:10px;font-weight:bold'>Update password</button></form><p id='m' role='status'></p><script>document.getElementById('f').onsubmit=async e=>{e.preventDefault();const token=new URLSearchParams(location.search).get('token')||'';const r=await fetch('/api/auth/reset-password',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token,password:document.getElementById('p').value})});const d=await r.json();document.getElementById('m').textContent=d.message||d.error||'Request failed';};</script></main></body></html>";
+    return new Response(page,{headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff"}});
+  }
   if (request.method==="POST" && path==="/api/auth/reset-password") {
     const body=await request.json().catch(()=>null);
     if (!body || typeof body.token!=="string" || body.token.length<30 || typeof body.password!=="string" || body.password.length<10 || body.password.length>128) return json({error:"Invalid reset request. Use a valid link and a password of at least 10 characters."},400);
